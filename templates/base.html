@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}CeVe{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <!-- Animated background -->
+  <canvas id="stars-canvas"></canvas>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Weather widget -->
+  <div id="weather-widget">
+    <div class="widget-header">
+      <div class="widget-compact">
+        <img class="weather-icon" src="https://openweathermap.org/img/wn/01d@2x.png" alt="Weather" />
+        <div class="widget-compact-text">
+          <span class="widget-temp">—°F</span>
+          <span class="widget-city">Loading…</span>
+        </div>
+      </div>
+      <button class="widget-toggle" title="Expand / Collapse">
+        <i class="fa-solid fa-chevron-up"></i>
+      </button>
+    </div>
+    <span id="w-desc" class="widget-desc"></span>
+    <div class="widget-details">
+      <div class="detail-item">
+        <span class="detail-label"><i class="fa-solid fa-temperature-half"></i> Feels like</span>
+        <span class="detail-value" id="w-feels">—</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label"><i class="fa-solid fa-droplet"></i> Humidity</span>
+        <span class="detail-value" id="w-humidity">—</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label"><i class="fa-solid fa-wind"></i> Wind</span>
+        <span class="detail-value" id="w-wind">—</span>
+      </div>
+      <div class="detail-item">
+        <span class="detail-label"><i class="fa-solid fa-eye"></i> Visibility</span>
+        <span class="detail-value" id="w-visibility">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page content -->
+  {% block content %}{% endblock %}
+
+  <!-- Floating navigation -->
+  <nav class="floating-nav">
+    <a href="/" class="nav-item {% if request.endpoint == 'home' %}active{% endif %}">
+      <i class="fa-solid fa-house"></i>
+      Home
+    </a>
+    <div class="nav-divider"></div>
+    <a href="/chat" class="nav-item {% if request.endpoint == 'chat' %}active{% endif %}">
+      <i class="fa-solid fa-comment-dots"></i>
+      Chat
+    </a>
+    <a href="/stocks" class="nav-item {% if request.endpoint == 'stocks' %}active{% endif %}">
+      <i class="fa-solid fa-chart-line"></i>
+      Stocks
+    </a>
+    <a href="/news" class="nav-item {% if request.endpoint == 'news' %}active{% endif %}">
+      <i class="fa-solid fa-newspaper"></i>
+      News
+    </a>
+  </nav>
+
+  <script src="{{ url_for('static', filename='js/stars.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/weather.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
