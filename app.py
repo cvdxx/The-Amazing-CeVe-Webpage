@@ -8,7 +8,15 @@ load_dotenv()
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-secret-change-me")
 
-OPENWEATHER_API_KEY = os.environ.get("OPENWEATHER_API_KEY", "24263e416027d18d8cefe79cb6ddc06e")
+OPENWEATHER_API_KEY = os.environ.get("OPENWEATHER_API_KEY")
+if not OPENWEATHER_API_KEY:
+    import warnings
+    warnings.warn(
+        "OPENWEATHER_API_KEY is not set. Weather features will not work. "
+        "Set it in a .env file or as an environment variable.",
+        stacklevel=2,
+    )
+
 OPENWEATHER_BASE_URL = "https://api.openweathermap.org/data/2.5/weather"
 
 
@@ -34,6 +42,9 @@ def news():
 
 @app.route("/api/weather")
 def weather():
+    if not OPENWEATHER_API_KEY:
+        return jsonify({"error": "Weather API is not configured."}), 503
+
     lat = request.args.get("lat")
     lon = request.args.get("lon")
 
@@ -67,9 +78,10 @@ def weather():
         }
         return jsonify(weather_data)
 
-    except requests.exceptions.RequestException as e:
-        return jsonify({"error": f"Weather API error: {str(e)}"}), 502
+    except requests.exceptions.RequestException:
+        return jsonify({"error": "Unable to reach the weather service. Please try again later."}), 502
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    debug = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
+    app.run(debug=debug, port=5000)
