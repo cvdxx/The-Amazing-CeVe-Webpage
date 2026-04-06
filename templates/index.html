@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}CeVe — Home{% endblock %}
+
+{% block content %}
+<div class="page-content">
+  <section class="hero">
+    <p class="hero-eyebrow">✦ Welcome to your hub ✦</p>
+    <h1 class="hero-title">The Amazing<br>CeVe Webpage</h1>
+    <p class="hero-subtitle">
+      Your all-in-one command center for staying connected, tracking markets,
+      and keeping up with the world — all in one beautiful place.
+    </p>
+  </section>
+
+  <!-- Feature cards -->
+  <div class="features">
+    <a href="/chat" class="feature-card card-chat glass-card">
+      <div class="icon-wrap">
+        <i class="fa-solid fa-comment-dots" style="color:#fff;"></i>
+      </div>
+      <h3>Chat</h3>
+      <p>Send messages, start conversations, and stay in touch with friends and colleagues.</p>
+    </a>
+
+    <a href="/stocks" class="feature-card card-stocks glass-card">
+      <div class="icon-wrap">
+        <i class="fa-solid fa-chart-line" style="color:#fff;"></i>
+      </div>
+      <h3>Stocks</h3>
+      <p>Track market trends, monitor your portfolio, and stay ahead of the curve.</p>
+    </a>
+
+    <a href="/news" class="feature-card card-news glass-card">
+      <div class="icon-wrap">
+        <i class="fa-solid fa-newspaper" style="color:#fff;"></i>
+      </div>
+      <h3>News</h3>
+      <p>Stay informed with the latest headlines from around the globe, curated for you.</p>
+    </a>
+  </div>
+</div>
+{% endblock %}
